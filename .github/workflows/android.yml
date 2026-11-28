@@ -22,6 +22,24 @@ jobs:
           test -f app/build.gradle.kts
           test -f app/src/main/AndroidManifest.xml
 
+      - name: Ajustar compatibilidade Java 17
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("app/build.gradle.kts")
+          s = p.read_text()
+          marker = "android {"
+          if marker not in s:
+              raise SystemExit("Bloco android não encontrado")
+          config = """android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }"""
+          s = s.replace(marker, config, 1)
+          p.write_text(s)
+          PY
+
       - name: Configurar Java
         uses: actions/setup-java@v4
         with:
