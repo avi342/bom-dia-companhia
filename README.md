@@ -1,1 +1,1 @@
-# bom-dia-companhia.
+# bom-dia-companhia
